@@ -1,0 +1,164 @@
+/* Cores: edite aqui */
+:root {
+  --verde: #0f2e22;
+  --verde-claro: #1b4533;
+  --vermelho: #a4302a;
+  --dourado: #d4ae62;
+  --marfim: #f7f1e3;
+  /* Enquadramento da foto: horizontal vertical (0% = topo) */
+  --foco-foto: 50% 20%;
+  --titulo: "Cormorant Garamond", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--verde);
+  color: var(--marfim);
+  font: 400 1.05rem/1.65 "Nunito Sans", system-ui, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: var(--titulo); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 7vw, 3rem); }
+#neve { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+/* Capa (mobile primeiro) */
+.capa { display: grid; min-height: 100vh; min-height: 100svh; }
+.foto, .capa-texto { grid-area: 1 / 1; }
+.foto {
+  position: relative;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 25%, var(--verde-claro), var(--verde) 70%);
+}
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco-foto); }
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 30%, rgba(15,46,34,.82) 62%, var(--verde) 96%);
+}
+.capa-texto {
+  position: relative;
+  align-self: end;
+  padding: 42vh 24px calc(32px + env(safe-area-inset-bottom));
+  text-shadow: 0 2px 12px rgba(0,0,0,.6);
+}
+.intro { color: var(--dourado); }
+h1 { font-size: clamp(2.8rem, 12vw, 5.2rem); margin: 6px 0 14px; animation: entrar 1.4s ease-out both; }
+.frase { font: italic 500 1.35rem/1.4 var(--titulo); max-width: 30ch; margin: 0 auto; }
+.lia { margin-top: 14px; }
+.lia strong {
+  display: block;
+  font: italic 500 5rem/1.1 var(--titulo);
+  background: linear-gradient(100deg, var(--dourado) 35%, #fff3cc 50%, var(--dourado) 65%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  animation: brilho 6s linear infinite;
+}
+.botao {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 14px 30px;
+  border: 1px solid var(--dourado);
+  border-radius: 40px;
+  background: var(--vermelho);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  text-shadow: none;
+}
+.botao:focus-visible { outline: 3px solid var(--marfim); outline-offset: 3px; }
+
+/* Programação: cartões em forma de etiqueta de presente */
+.programacao { padding: 72px 24px; }
+.cartoes { display: grid; gap: 40px; max-width: 760px; margin: 48px auto 0; }
+.etiqueta {
+  position: relative;
+  padding: 56px 24px 32px;
+  background: var(--marfim);
+  color: var(--verde);
+  clip-path: polygon(18% 0, 82% 0, 100% 12%, 100% 100%, 0 100%, 0 12%);
+}
+.etiqueta::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--verde);
+  border: 3px solid var(--dourado);
+}
+.etiqueta svg { width: 34px; fill: none; stroke: var(--vermelho); stroke-width: 1.4; stroke-linejoin: round; }
+.etiqueta h3 { font-size: 2rem; margin-top: 8px; }
+.hora { font: 600 4.5rem/1.2 var(--titulo); color: var(--vermelho); }
+
+/* Prato especial */
+.prato { background: var(--vermelho); padding: 64px 24px; }
+.prato > div { max-width: 640px; margin: auto; padding: 36px 22px; border: 3px double var(--dourado); border-radius: 160px 160px 12px 12px; }
+.ceia { width: 150px; fill: none; stroke: var(--dourado); stroke-width: 2; stroke-linecap: round; }
+.prato h2 { margin: 12px 0 18px; }
+
+footer { max-width: 640px; margin: auto; padding: 72px 24px calc(64px + env(safe-area-inset-bottom)); font: 500 1.45rem/1.5 var(--titulo); }
+.assinatura { margin-top: 24px; color: var(--dourado); font-style: italic; }
+
+/* Surgimento na rolagem (só com JavaScript ativo) */
+.js .surge { opacity: 0; translate: 0 28px; transition: opacity .9s, translate .9s, rotate .3s; }
+.js .surge.visivel { opacity: 1; translate: 0 0; }
+.js .etiqueta.visivel:hover { rotate: -1.2deg; }
+
+@keyframes entrar { from { opacity: 0; translate: 0 24px; } }
+@keyframes brilho { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+
+/* Telas largas: texto e foto lado a lado, sem cortar o rosto */
+@media (min-width: 900px) {
+  .capa { grid-template-columns: 1fr 1fr; }
+  .capa-texto { grid-area: 1 / 1; align-self: center; padding: 48px; }
+  .foto { grid-area: 1 / 2; }
+  .foto::after { background: linear-gradient(to right, var(--verde), transparent 35%); }
+  h1 { font-size: clamp(3.5rem, 6vw, 5.5rem); }
+  .cartoes { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .surge { opacity: 1; translate: none; }
+  .js .etiqueta:hover { rotate: none; }
+  #neve { display: none; }
+}
+
+/* Carrossel da família */
+.album { padding: 0 24px 72px; }
+.carrossel { display: flex; gap: 16px; max-width: 720px; margin: 32px auto 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; border-radius: 12px; }
+.carrossel li { position: relative; flex: 0 0 100%; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 16px; background: var(--verde-claro); scroll-snap-align: center; }
+/* "contain" mostra a foto inteira, sem cortar ninguém */
+.carrossel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.controles { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+.controles button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--dourado); background: transparent; color: var(--dourado); font-size: 1.8rem; cursor: pointer; }
+
+/* Formato de bola de Natal */
+.gancho { display: block; width: 80px; margin: 24px auto -4px; position: relative; z-index: 1; fill: var(--dourado); stroke: var(--dourado); stroke-width: 3; }
+.gancho path { fill: none; }
+.carrossel { max-width: 420px; margin-top: 0; aspect-ratio: 1; border-radius: 50%; border: 6px solid var(--dourado); box-shadow: 0 0 32px rgba(212,174,98,.35); }
+.carrossel li { aspect-ratio: auto; height: 100%; }
+.carrossel img { object-fit: cover; }
+
+/* Enquadramento de cada foto: horizontal vertical
+   0% = mostra o topo da foto | 50% = centro | 100% = base */
+.carrossel li img { object-position: 50% 10%; }
+.carrossel li:nth-child(1) img { object-position: 50% 10%; }
+.carrossel li:nth-child(2) img { object-position: 50% 10%; }
+.carrossel li:nth-child(3) img { object-position: 50% 10%; }
+.carrossel li:nth-child(4) img { object-position: 50% 10%; }
+
+/* Foto inteira dentro da bola, com fundo desfocado (tamanho calculado no script.js) */
+.carrossel li { overflow: hidden; }
+.carrossel li::before { content: ""; position: absolute; inset: -30px; background: var(--fundo) center / cover; filter: blur(18px) brightness(.55); }
+.carrossel li img { margin: auto; object-fit: contain; }
+
+/* Cantos das fotos: aumente para mais redondo, diminua para mais quadrado */
+.carrossel li img { border-radius: 60px; }
